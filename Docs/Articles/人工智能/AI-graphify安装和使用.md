@@ -24,11 +24,11 @@ graphify --version
 装技能（装完重启助手）：
 
 ```shell
-graphify install                    # Claude Code
-graphify install --platform codex   # Codex
-graphify install --platform opencode # OpenCode
-graphify install --platform trae    # Trae
-graphify install --platform agents  # 通用 agent
+graphify install --project                  # Claude Code
+graphify install --platform codex --project  # Codex
+graphify install --platform opencode --project # OpenCode
+graphify install --platform trae --project    # Trae
+graphify install --platform agents --project  # 通用 agent
 ```
 
 `--project` 只装到当前项目，`Codex` 中可直接用 `$graphify install --platform agents --project`。`Windows` 与 `WSL` 是独立环境，需分别安装。找不到命令时执行 `uv tool update-shell` 并重开终端。
