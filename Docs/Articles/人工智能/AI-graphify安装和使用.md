@@ -14,22 +14,45 @@ tags:
 
 需要 `Python` 3.11.5–3.14，用 `uv` 安装。PyPI 包名是 `graphifyy`，命令名是 `graphify`：
 
-```shell
+::: code-group
+
+```shell [标准版]
 uv tool install graphifyy
-# 中文项目可改用带中文分词支持的版本
+graphify --version
+```
+
+```shell [中文分词版]
 uv tool install "graphifyy[chinese]"
 graphify --version
 ```
 
+:::
+
 装技能（装完重启助手）：
 
-```shell
-graphify install --project                  # Claude Code
-graphify install --platform codex --project  # Codex
-graphify install --platform opencode --project # OpenCode
-graphify install --platform trae --project    # Trae
-graphify install --platform agents --project  # 通用 agent
+::: code-group
+
+```shell [Claude Code]
+graphify install --project
 ```
+
+```shell [Codex]
+graphify install --platform codex --project
+```
+
+```shell [OpenCode]
+graphify install --platform opencode --project
+```
+
+```shell [Trae]
+graphify install --platform trae --project
+```
+
+```shell [agents]
+graphify install --platform agents --project
+```
+
+:::
 
 `--project` 只装到当前项目，`Codex` 中可直接用 `$graphify install --platform agents --project`。`Windows` 与 `WSL` 是独立环境，需分别安装。找不到命令时执行 `uv tool update-shell` 并重开终端。
 
@@ -48,7 +71,9 @@ graphify cluster-only . --no-label
 
 项目根目录创建 `.graphifyignore`，按需调整：
 
-```gitignore
+::: code-group
+
+```gitignore [.graphifyignore]
 node_modules/
 dist/
 build/
@@ -69,6 +94,8 @@ graphify-out/
 *.mp3
 *.mp4
 ```
+
+:::
 
 也支持 `.gitignore` 和 `--exclude`；首次扫描后核对纳入的文件，别只靠忽略规则保证安全。
 
@@ -99,16 +126,22 @@ graphify-out/
 
 ### 更新知识图谱
 
-```shell
+::: code-group
+
+```shell [终端]
 graphify update .
 ```
+
+:::
 
 文档或图片变化在助手中用 `/graphify . --update`。`graphify hook install` / `graphify hook status` 可在提交、切换分支、合并、`rebase` 后自动更新代码图谱（先检查已有 `hooks`）。
 
 ## 更新.gitignore
 图谱产物可在 `.gitignore` 中只共享结果、把构建状态留在本地
 
-```gitignore
+::: code-group
+
+```gitignore [.gitignore]
 # Graphify: share results, keep build state local
 /graphify-out/*
 !/graphify-out/graph.json
@@ -116,11 +149,15 @@ graphify update .
 !/graphify-out/GRAPH_REPORT.md
 ```
 
+:::
+
 ## 使用建议
 
 把规则写进项目根目录的 `AGENTS.md`，让 `agent` 自动遵守：
 
-```markdown
+::: code-group
+
+```markdown [AGENTS.md]
 ## Graphify 使用规则
 
 - 跨模块需求分析、架构理解和重构前，优先查询 `Graphify`。
@@ -131,6 +168,8 @@ graphify update .
 - 需求规范和验收标准仍以 `OpenSpec` 为准。
 - 每次迭代完成后按需更新图谱。
 ```
+
+:::
 
 先在熟悉的项目试点，对比有无图谱的耗时、`Token` 和遗漏依赖，再决定是否推广。`CLI` + `Skill` 通常够用，只有其他客户端需要统一查询接口时才装 [MCP 支持](https://docs.graphify.com/)。
 

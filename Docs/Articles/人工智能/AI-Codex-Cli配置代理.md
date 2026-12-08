@@ -21,33 +21,29 @@ tags:
 
 ## 临时设置：只对当前终端生效
 
-### Windows PowerShell
+在启动 `Codex` 的同一个终端里执行对应写法，关闭终端后失效。`NO_PROXY` 让本机回环地址直连，避免本地通信也被送进代理：
 
-在启动 `Codex` 的同一个 `PowerShell` 窗口中执行：
+::: code-group
 
-```powershell
+```powershell [Windows PowerShell]
 $env:HTTP_PROXY = "http://127.0.0.1:10809"
 $env:HTTPS_PROXY = "http://127.0.0.1:10809"
 $env:NO_PROXY = "localhost,127.0.0.1,::1"
 ```
 
-关闭这个终端后，设置就会失效。`NO_PROXY` 用于让本机回环地址直连，避免本地通信也被送进代理。
-
-如果使用 `cmd.exe`，对应写法是：
-
-```bat
+```bat [Windows cmd]
 set HTTP_PROXY=http://127.0.0.1:10809
 set HTTPS_PROXY=http://127.0.0.1:10809
 set NO_PROXY=localhost,127.0.0.1,::1
 ```
 
-### macOS / Linux / WSL
-
-```bash
+```bash [macOS / Linux / WSL]
 export HTTP_PROXY=http://127.0.0.1:10809
 export HTTPS_PROXY=http://127.0.0.1:10809
 export NO_PROXY=localhost,127.0.0.1,::1
 ```
+
+:::
 
 如果只使用 `SOCKS5` 代理，先取消前面的 `HTTP_PROXY`、`HTTPS_PROXY`，再设置 `ALL_PROXY`：
 
@@ -58,11 +54,11 @@ export ALL_PROXY=socks5h://127.0.0.1:10808
 
 ### 按需开关代理
 
-如果不希望每个终端程序都一直使用代理，可以在 `PowerShell` 配置文件或 `~/.zshrc`、`~/.bashrc` 中加入快捷函数，需要时再开启。
+如果不希望每个终端程序都一直使用代理，可把快捷函数加入 `PowerShell` 配置文件或 `~/.zshrc`、`~/.bashrc`，需要时再开启：
 
-`PowerShell` 示例：
+::: code-group
 
-```powershell
+```powershell [PowerShell]
 function proxy_on {
   $env:HTTP_PROXY = "http://127.0.0.1:10809"
   $env:HTTPS_PROXY = "http://127.0.0.1:10809"
@@ -74,11 +70,7 @@ function proxy_off {
 }
 ```
 
-保存后重新打开 `PowerShell`，运行 `proxy_on` 再启动 `codex`；不需要代理时运行 `proxy_off`。
-
-`macOS` / `Linux` 示例：
-
-```bash
+```bash [macOS / Linux]
 proxy_on() {
   export HTTP_PROXY=http://127.0.0.1:10809
   export HTTPS_PROXY=http://127.0.0.1:10809
@@ -90,7 +82,9 @@ proxy_off() {
 }
 ```
 
-把函数加入 `~/.zshrc` 或 `~/.bashrc` 后，重新载入配置文件；运行 `proxy_on` 后再启动 `Codex`。
+:::
+
+保存后重新载入配置文件，运行 `proxy_on` 再启动 `Codex`；不需要代理时运行 `proxy_off`。
 
 ## 固定设置：使用 Codex 用户级 `.env`
 
@@ -101,17 +95,19 @@ proxy_off() {
 
 如果没有 `.codex` 目录，先创建它，再新建 `.env` 文件，写入：
 
-```dotenv
+::: code-group
+
+```dotenv [HTTP 代理]
 HTTP_PROXY=http://127.0.0.1:10809
 HTTPS_PROXY=http://127.0.0.1:10809
 NO_PROXY=localhost,127.0.0.1,::1
 ```
 
-如果要改用 `SOCKS5` 代理，请将前两项替换为 `ALL_PROXY`：
-
-```dotenv
+```dotenv [SOCKS5]
 ALL_PROXY=socks5h://127.0.0.1:10808
 ```
+
+:::
 
 保存后重新启动 `Codex`。若设置过 `CODEX_HOME`，`.env` 应放在该目录下，而不是默认的 `~/.codex`。不需要代理时，删除 `.env` 中的代理变量并重启 `Codex`。
 
@@ -131,13 +127,17 @@ ALL_PROXY=socks5h://127.0.0.1:10808
 
 在设置好代理的同一个终端中运行：
 
-```shell
-# PowerShell
-curl.exe -I --max-time 15 https://api.openai.com/v1/models
+::: code-group
 
-# shell
+```powershell [Windows PowerShell]
+curl.exe -I --max-time 15 https://api.openai.com/v1/models
+```
+
+```shell [macOS / Linux / WSL]
 curl -I --max-time 15 https://api.openai.com/v1/models
 ```
+
+:::
 
 常见结果：
 

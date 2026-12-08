@@ -79,29 +79,23 @@ codex plugin add ponytail@ponytail
 
 ## `OpenCode` 安装
 
-`OpenCode` 支持多种安装方式，按需选择。
+`OpenCode` 支持多种安装方式，按需选择。从本地 `checkout` 运行时，插件会复用仓库里的 `hooks/` 和 `skills/`：
 
-### 方式一：命令行全局安装
+::: code-group
 
-```shell
+```shell [全局安装]
 opencode plugin add @dietrichgebert/ponytail
 ```
 
-### 方式二：项目级配置
-
-在项目的 `opencode.json` 中加入：
-
-```json
+```json [opencode.json]
 { "plugins": ["@dietrichgebert/ponytail"] }
 ```
 
-### 方式三：从本地 `checkout` 运行
-
-插件会复用仓库里的 `hooks/` 和 `skills/`，可以直接指向本地目录：
-
-```json
+```json [本地 checkout]
 { "plugins": ["./.opencode/plugins"] }
 ```
+
+:::
 
 几个容易踩的坑：
 
@@ -132,23 +126,31 @@ npx skills add DietrichGebert/ponytail
 
 ### 常见平台速查
 
-```shell
-# Gemini CLI（作为扩展安装）
+::: code-group
+
+```shell [Gemini CLI]
 gemini extensions install github.com/DietrichGebert/ponytail
+```
 
-# Antigravity CLI（Google 正在把 Gemini CLI 改名为 Antigravity CLI，按你装的命令名来）
+```shell [Antigravity CLI]
+# Google 正在把 Gemini CLI 改名为 Antigravity CLI，按你装的命令名来
 agy plugin install github.com/DietrichGebert/ponytail
+```
 
-# GitHub Copilot CLI（和 Codex 一样的插件市场流程）
+```shell [GitHub Copilot CLI]
 copilot plugin marketplace add DietrichGebert/ponytail
 copilot plugin install ponytail@ponytail
+```
 
-# Goose
+```shell [Goose]
 goose plugin install github.com/DietrichGebert/ponytail.git
+```
 
-# Pi
+```shell [Pi]
 pi install git:github.com/DietrichGebert/ponytail
 ```
+
+:::
 
 只想要规则文件时，仓库里还提供了 `.cursor/rules/`、`.windsurf/rules/`、`.clinerules`、`.github/copilot-instructions.md`、`.kiro/steering/` 等适配文件，复制到对应位置即可。这种方式更轻，但没有斜杠命令和钩子联动。
 

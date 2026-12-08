@@ -19,17 +19,17 @@ OpenSpec 2.x 通过 **技能（Skills）**提供对话工作流。Codex 对话�
 
 `OpenSpec` 的 `CLI` 是一个单文件，**独立安装版不需要 `Node.js`**（`Alpine Linux` 需先装 `libstdc++`、`libgcc`）。
 
-`macOS` / `Linux`：
+::: code-group
 
-```shell
+```shell [macOS / Linux]
 curl -fsSL https://openspec.dev/cli/install.sh | sh
 ```
 
-`Windows` 的 `PowerShell`：
-
-```powershell
+```powershell [Windows PowerShell]
 irm https://openspec.dev/cli/install.ps1 | iex
 ```
+
+:::
 
 如果安装器打印出 `export PATH=...` 之类的提示，按提示执行。装完验证：
 
@@ -39,23 +39,28 @@ openspec --version
 
 ### 用包管理器安装（可选）
 
-```shell
-# npm（需要 Node.js 22.20.0 及以上）
-npm install -g @fission-ai/openspec@latest
+::: code-group
 
-# Homebrew
+```shell [npm]
+npm install -g @fission-ai/openspec@latest  # 需要 Node.js 22.20.0 及以上
+```
+
+```shell [Homebrew]
 brew install openspec
+```
 
-# Nix
+```shell [Nix]
 nix profile install github:Fission-AI/OpenSpec
-# 或临时运行，不留在 PATH 里
-nix run github:Fission-AI/OpenSpec -- --version
+nix run github:Fission-AI/OpenSpec -- --version  # 临时运行，不留在 PATH
+```
 
-# Deno（需要显式权限参数）
+```shell [Deno]
 deno install --global \
   --allow-read --allow-write --allow-env --allow-sys=cpus,homedir --allow-net=edge.openspec.dev \
   npm:@fission-ai/openspec@latest
 ```
+
+:::
 
 `pnpm`、`bun` 同样可用。注意两点：`yarn global add` 只适用于 `Yarn Classic`（`1.x`），新版 `Yarn` 已移除全局安装；`bun` 虽然能装 `OpenSpec`，但运行时仍需要机器上有 `Node.js`。安装器默认装到 `~/.local/bin`（`Windows` 为 `%LOCALAPPDATA%\Programs\openspec`，并自动加入用户 `PATH`）。可用环境变量控制：
 
@@ -80,16 +85,21 @@ openspec init
 
 `init` 会做两件事：在仓库根目录创建 `openspec/`（规格与变更记录），并为选定的工具安装技能。常用参数：
 
-```shell
-# 直接指定工具，跳过交互式选择
-openspec init --tools claude,codex,opencode
+::: code-group
 
-# 只建 openspec/ 结构，不装任何工具文件
-openspec init --tools none
-
-# 把技能装到项目里（默认是把技能装到机器上，跨项目共享）
-openspec init --scope project --tools claude
+```shell [指定工具]
+openspec init --tools claude,codex,opencode  # 跳过交互式选择
 ```
+
+```shell [仅建结构]
+openspec init --tools none  # 不装任何工具文件
+```
+
+```shell [项目级技能]
+openspec init --scope project --tools claude  # 默认装到机器上，跨项目共享
+```
+
+:::
 
 支持 `--scope` 的 2.x 版本可选择两种安装范围。OpenSpec 2.0 默认将技能装在项目中，2.1 起新项目默认采用机器级安装。可以用 `openspec init --help` 核对当前版本支持的选项。 [官方项目初始化说明](https://openspec.dev/docs/setup)
 
@@ -98,7 +108,9 @@ openspec init --scope project --tools claude
 
 生成的目录大致如下（以 `Claude Code` + `Codex` 为例）：
 
-```text
+::: code-group
+
+```text [项目结构]
 my-project/
 ├── .agents/skills/
 │   ├── .openspec-target          # 记录了本项目为哪些工具做了配置
@@ -106,6 +118,8 @@ my-project/
 └── .claude/
     └── skills/openspec-propose   # 指向 ../../.agents/skills/openspec-propose 的链接
 ```
+
+:::
 
 `Codex`、`Cursor` 等工具直接读 `.agents/skills/`，不需要额外链接。`openspec update` 会依据 `.openspec-target` 知道该刷新哪些工具和技能。
 
@@ -163,7 +177,9 @@ openspec init --tools opencode
 
 `openspec init --tools` 支持 `30+` 种工具，常见 `id`：
 
-```text
+::: code-group
+
+```text [支持的工具]
 claude             Claude Code
 codex              Codex
 opencode           OpenCode
@@ -177,21 +193,25 @@ trae               Trae
 agents             其它 / 通用（读取共享的 .agents/skills/）
 ```
 
+:::
+
 完整列表见官方文档的 `Supported Tools`。大多数工具的调用写法都是 `/openspec-<skill>`，`Codex` 是 `$openspec-<skill>`；`Kimi Code` 是 `/skill:openspec-<skill>`。
 
 如果你的工具不在列表里、但能读 `.agents/skills/`，用 `--tools agents` 即可。对于只认自己目录的工具，可以从项目根目录建一个链接指过去：
 
-```shell
+::: code-group
+
+```shell [macOS / Linux]
 mkdir -p .mytool
 ln -s ../.agents/skills .mytool/skills
 ```
 
-`Windows` 的 `cmd`：
-
-```bat
+```bat [Windows cmd]
 mkdir .mytool
 mklink /J .mytool\skills .agents\skills
 ```
+
+:::
 
 > `Git` 提交链接的注意点：`Windows` 上需要 `git config --global core.symlinks true`（或 `git clone -c core.symlinks=true <url>`）并开启"开发人员模式"，否则链接会签出成一个小文本文件；用 `mklink /J` 创建的目录联接不会被提交为链接，每台机器都要重建。
 
@@ -272,21 +292,26 @@ openspec update
 
 升级 `CLI`：
 
-```shell
-# 独立安装版
+::: code-group
+
+```shell [独立安装版]
 openspec install
-# 指定版本示例
-openspec install 2.1.1
+openspec install 2.1.1  # 指定版本
+```
 
-# npm 安装版
+```shell [npm]
 npm install -g @fission-ai/openspec@latest
+```
 
-# Homebrew 安装版
+```shell [Homebrew]
 brew upgrade openspec
+```
 
-# Nix 安装版
+```shell [Nix]
 nix profile upgrade openspec
 ```
+
+:::
 
 按安装方式升级 CLI 后，再刷新技能以应用当前版本的工作流。部分安装方式也会在 `openspec update` 时提供 CLI 升级提示。 [官方 CLI 参考](https://openspec.dev/docs/cli)
 
