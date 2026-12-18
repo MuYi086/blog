@@ -227,5 +227,13 @@ sudo dnf install -y unzip
 unzip -v
 ```
 
+## 主机环境差异
+:::warning
+1. `01`有`nginx`的`container`，名为`foodmac-pigx-ui`，映射配置目录为`/root/foodmac-pigx-ui`
+2. `120`和`02`没有`nginx`的`container`，直接使用`nginx`管理, 配置文件为`/conf.d/pigx.conf`
+3. `ops`没有`nginx`的`container`，直接使用`nginx`管理, 配置文件为`/conf.d/pigx-ui-to-kuaie.conf`
+4. 本地小主机没有`nginx`的`container`，直接使用`nginx`管理, 配置文件为默认位置
+:::
+
 ## 参考
 1. [nginx](https://nginx.org/en/)
