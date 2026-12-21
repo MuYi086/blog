@@ -235,5 +235,17 @@ unzip -v
 4. 本地小主机没有`nginx`的`container`，直接使用`nginx`管理, 配置文件为默认位置
 :::
 
+:::warning
+`ssh`登录的账号可能没有权限操作`nginx`的网站目录(可能会被`java`后台脚本改写目录权限为`root`)，此时需要手动命令执行`unzip`。
+
+```shell
+# -d 用来指定解压目标目录，目录不存在会自动创建
+unzip html.zip -d html
+
+# -o 覆盖已有文件, 加 -o 不再逐个询问
+unzip -o html.zip -d html
+```
+:::
+
 ## 参考
 1. [nginx](https://nginx.org/en/)
