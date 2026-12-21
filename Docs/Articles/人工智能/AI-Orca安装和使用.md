@@ -221,6 +221,19 @@ orca automations edit "AUTOMATION_ID" --enabled --json
 
 也可在 **`Automations`**（自动化）页建任务，设置触发时间、`Agent`、提示词和目标（仓库或现有工作区），用 **`Run now`**（立即运行）验证。本地任务受睡眠、关机、权限等待和额度影响；长时间运行可用常开的 `Orca Server`。
 
+:::warning
+`orca`回答内容无法通过滚轮滚动，但是`pageUp`和`pageDown`正常
+
+在`.codex`配置文件`config.toml`中增加`alternate_screen`配置
+```shell
+# auto 自动判断，默认值
+# always 始终使用备用屏幕
+# never 禁用备用屏幕，保留终端原生滚动历史
+[tui]
+alternate_screen = "never"
+```
+:::
+
 ## 参考
 
 1. [官网](https://orca.dev/) · [GitHub](https://github.com/stablyai/orca) · [Releases](https://github.com/stablyai/orca/releases/latest)
