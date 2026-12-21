@@ -29,8 +29,11 @@ export default defineConfig({
     ['link',{ href: 'https://cdn.bootcdn.net/ajax/libs/animate.css/4.1.1/animate.min.css', rel: 'stylesheet' }],
     // https://ant-design.antgroup.com/index-cn
     ['link',{ href: 'https://cdn.bootcdn.net/ajax/libs/ant-design-vue/4.2.2/reset.css', rel: 'stylesheet' }],
-    // https://clarity.microsoft.com
-    ['script', {}, 
+  ],
+  // 仅在静态构建时注入统计脚本，避免记录开发访问。
+  transformHead: () => [
+      // https://clarity.microsoft.com
+      ['script', {},
       `(function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
@@ -58,8 +61,20 @@ export default defineConfig({
           s.parentNode.insertBefore(hm, s);
         })();`
       ],
-    ],
-    themeConfig: {
+  ],
+  vite: {
+    plugins: [{
+      // @sugarat/theme 0.4.6 仍使用已弃用的 small 属性，主题修复后可移除。
+      name: 'sugarat-pagination-size',
+      enforce: 'pre',
+      transform(code, id) {
+        if (id.endsWith('/@sugarat/theme/src/components/BlogList.vue')) {
+          return code.replace(/^([ \t]+)small(?=\s*$)/m, '$1size="small"')
+        }
+      }
+    }]
+  },
+  themeConfig: {
     // 展示 2,3 级标题在目录中
     outline: {
       level: [2, 3],

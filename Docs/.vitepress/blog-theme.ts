@@ -92,7 +92,7 @@ const blogTheme = getThemeConfig({
   },
   // 看板娘模型: https://github.com/iCharlesZ/vscode-live2d-models#url
   // 配置: https://oml2d.com/api/interfaces/ModelOptions.html
-  oml2d: {
+  oml2d: process.env.NODE_ENV === 'production' ? {
     mobileDisplay: true,
     models: [
       {
@@ -106,7 +106,7 @@ const blogTheme = getThemeConfig({
         // }
       }
     ]
-  }
+  } : undefined
 })
 
 export { blogTheme }
