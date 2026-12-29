@@ -124,6 +124,9 @@ wget -q0- https://get.docker.com/ | sh
     # 查看状态
     docker stats 
 
+    # 查看指定容器资源占用
+    docker stats pageSpy
+
     # 列出当前活动容器
     docker ps
 
