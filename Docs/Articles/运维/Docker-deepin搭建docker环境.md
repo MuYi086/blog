@@ -122,10 +122,12 @@ wget -q0- https://get.docker.com/ | sh
     docker rmi python
 
     # 查看状态
-    docker stats 
+    docker stats
+    docker stats --no-stream # 仅一次，不持续刷新
 
     # 查看指定容器资源占用
     docker stats pageSpy
+    docker stats --no-stream pageSpy
 
     # 列出当前活动容器
     docker ps
