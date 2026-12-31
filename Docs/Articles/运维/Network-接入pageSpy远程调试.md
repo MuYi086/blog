@@ -2,7 +2,7 @@
 tags:
   - 运维
 ---
-# `Network`-接入`PageSpy`远程调试
+# Network-接入PageSpy远程调试
 
 ## 介绍
 [`PageSpy`](https://www.pagespy.org/) 让你在电脑上查看手机端的 `Network` 请求、响应和 `Console` 日志。
