@@ -63,6 +63,14 @@ export default defineConfig({
       ],
   ],
   vite: {
+    server: {
+      watch: { ignored: ['**/.vitepress/dist/**'] }
+    },
+    css: {
+      preprocessorOptions: {
+        scss: { api: 'modern' }
+      }
+    },
     plugins: [{
       // @sugarat/theme 0.4.6 仍使用已弃用的 small 属性，主题修复后可移除。
       name: 'sugarat-pagination-size',

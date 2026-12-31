@@ -27,13 +27,5 @@
     "typescript": "^5.4.5",
     "vitepress": "1.2.3"
   },
-  "pnpm": {
-    "peerDependencyRules": {
-      "ignoreMissing": [
-        "@algolia/client-search",
-        "search-insights"
-      ]
-    }
-  },
   "homepage": "https://muyi086.top/"
 }
